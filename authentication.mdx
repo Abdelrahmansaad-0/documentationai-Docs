@@ -1,0 +1,100 @@
+---
+title: Authentication
+description: Learn how to authenticate, manage API tokens, and configure access controls for your team.
+---
+
+## Overview
+
+You authenticate all requests to the Abdulrhman Saad platform using either personal access tokens or OAuth flows. Choose the method that matches your integration needs and team size. Proper authentication protects your projects and enables fine-grained permission controls across your organization.
+
+<Callout kind="info">
+  Always store tokens securely and rotate them regularly to maintain strong security posture.
+</Callout>
+
+## Personal Access Tokens
+
+Generate personal access tokens from your account settings. These tokens work well for scripts, CI pipelines, and local development.
+
+<Steps>
+  <Step title="Create a token" icon="key">
+    Navigate to your profile settings and select **Developer settings**. Click **Generate new token** and choose the required scopes.
+  </Step>
+  <Step title="Configure scopes" icon="shield">
+    Select only the permissions your application needs. For example, grant `repo` access for repository operations and `read:org` for team information.
+  </Step>
+  <Step title="Store securely" icon="lock">
+    Copy the token immediately. You cannot view it again after leaving the page. Store it in an environment variable or secret manager.
+  </Step>
+</Steps>
+
+Use your token in API requests by including it in the Authorization header.
+
+<CodeGroup tabs="JavaScript,Python,cURL">
+```javascript
+const response = await fetch('https://api.example.com/repos', {
+  headers: {
+    Authorization: 'Bearer YOUR_TOKEN_HERE',
+    'Content-Type': 'application/json',
+  },
+});
+```
+```python
+import requests
+
+headers = {
+    'Authorization': 'Bearer YOUR_TOKEN_HERE',
+    'Content-Type': 'application/json'
+}
+response = requests.get('https://api.example.com/repos', headers=headers)
+```
+```bash
+curl -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+     -H "Content-Type: application/json" \
+     https://api.example.com/repos
+```
+</CodeGroup>
+
+## OAuth and SSO Integration
+
+For production applications and team collaboration, integrate with OAuth or your organization's SSO provider.
+
+<Tabs>
+  <Tab title="OAuth" icon="key">
+    Register your application in the developer portal to receive a client ID and secret. Redirect users to the authorization endpoint and exchange the code for an access token.
+
+    ```javascript
+    const authUrl = 'https://auth.example.com/oauth/authorize?client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_CALLBACK';
+    window.location.href = authUrl;
+    ```
+  </Tab>
+  <Tab title="SSO" icon="users">
+    Configure SAML or OIDC in your organization settings. Map SSO groups to team roles so new members automatically receive the correct permissions.
+  </Tab>
+</Tabs>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Include the bearer token for every authenticated request.
+</ParamField>
+
+## Team Roles and Permissions
+
+Assign roles to control access across repositories and organization settings. The platform supports four primary roles.
+
+| Role       | Permissions                              | Best For                  |
+|------------|------------------------------------------|---------------------------|
+| Owner      | Full administrative control              | Organization admins       |
+| Maintainer | Manage repositories and members          | Team leads                |
+| Developer  | Read and write to assigned repositories  | Engineers                 |
+| Viewer     | Read-only access                         | Stakeholders and auditors |
+
+## Secret Management Best Practices
+
+Never commit tokens or secrets to source control. Use environment variables and secret management tools instead.
+
+<Expandable title="Rotate tokens automatically" default-open="false">
+  Set up automated rotation policies in your secret manager. The platform supports token expiration dates of 30, 60, or 90 days.
+</Expandable>
+
+<Callout kind="alert">
+  If you suspect a token has been compromised, revoke it immediately from your account settings.
+</Callout>

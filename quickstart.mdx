@@ -1,0 +1,106 @@
+---
+title: Quickstart
+description: Get started with your first project on the platform in under five minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+  You need an account on the platform and the CLI installed. Sign up at `https://dashboard.example.com` if you have not already.
+</Callout>
+
+## Create Your First Project
+
+Follow these steps to initialize your project.
+
+<Steps>
+  <Step title="Install the CLI" icon="download">
+    Run the installation command for your operating system.
+    
+    <Tabs>
+      <Tab title="macOS" icon="apple">
+        ````bash
+        brew install abdulrhman-saad
+        ````
+      </Tab>
+      <Tab title="Linux" icon="terminal">
+        ````bash
+        curl -fsSL https://cli.example.com/install.sh | sh
+        ````
+      </Tab>
+      <Tab title="Windows" icon="monitor">
+        ````powershell
+        winget install AbdulrhmanSaad.CLI
+        ````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Initialize a project" icon="folder-plus">
+    Create a new project with the following command.
+    
+    ````bash
+    abdulrhman-saad project create my-ai-app --template react-ai
+    ````
+  </Step>
+  <Step title="Navigate to your project" icon="arrow-right">
+    Change into the project directory.
+    
+    ````bash
+    cd my-ai-app
+    ````
+  </Step>
+</Steps>
+
+## Run Your First AI-Assisted Workflow
+
+Use the platform's AI features to generate code.
+
+<CodeGroup tabs="JavaScript,Python">
+  ````javascript
+  // Generate a new component
+  import { generateComponent } from '@abdulrhman-saad/ai';
+  
+  const result = await generateComponent({
+    prompt: "Create a responsive dashboard card",
+    framework: "react"
+  });
+  console.log(result.code);
+  ````
+  
+  ````python
+  from abdulrhman_saad import AI
+  
+  ai = AI(api_key="YOUR_API_KEY")
+  response = ai.generate(
+      prompt="Build a FastAPI endpoint for user auth",
+      language="python"
+  )
+  print(response.code)
+  ````
+</CodeGroup>
+
+## Invite Collaborators
+
+Add team members to your project.
+
+<Columns cols={2}>
+  <Card title="Invite via CLI" icon="users" href="#invite-via-cli">
+    Use the invite command to add collaborators quickly.
+  </Card>
+  <Card title="Invite via Dashboard" icon="globe" href="#invite-via-dashboard">
+    Manage access through the web interface.
+  </Card>
+</Columns>
+
+## Next Steps
+
+Explore more features to get the most out of the platform.
+
+<Columns cols={2}>
+  <Card title="Authentication Guide" icon="lock" href="/authentication" horizontal>
+    Learn how to secure your projects with API keys and OAuth.
+  </Card>
+  <Card title="View Changelog" icon="file-text" href="/changelog" horizontal>
+    See the latest updates and new AI capabilities.
+  </Card>
+</Columns>

@@ -1,0 +1,91 @@
+---
+title: Core Concepts
+description: Understand the fundamental architecture, AI agents, and collaboration model of the platform.
+---
+
+## Overview
+
+The platform centers on projects as the core unit of work. You organize code, agents, and collaborators inside workspaces that support real-time updates and version control. AI agents handle repetitive tasks while you focus on high-level decisions.
+
+<Callout kind="info">
+  Workspaces automatically sync with your Git repositories. Connect your account to enable full AI agent capabilities.
+</Callout>
+
+## Projects and Workspaces
+
+Every project lives inside a workspace. You define workspace boundaries to control access and resource allocation.
+
+<Columns cols={2}>
+  <Card title="Projects" icon="folder" href="#projects">
+    Contain codebases, issues, and agent configurations. Create separate projects for each major feature or product.
+  </Card>
+  <Card title="Workspaces" icon="users" href="#workspaces">
+    Group related projects and control permissions. Share workspaces with team members or keep them private.
+  </Card>
+</Columns>
+
+## AI Code Agents and MCP Registry
+
+AI agents perform code generation, review, and integration tasks. The MCP Registry lets you connect external tools directly to your agents.
+
+<Tabs>
+  <Tab title="Copilot Agent" icon="code">
+    Generates code suggestions based on your codebase context and comments.
+  </Tab>
+  <Tab title="MCP Agent" icon="plug">
+    Integrates with external services through the MCP Registry for custom workflows.
+  </Tab>
+</Tabs>
+
+````jsx
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+const agent = new AICodeAgent({
+  workspace: "my-project",
+  model: "gpt-4",
+  tools: ["mcp-registry"]
+});
+
+await agent.generateFeature("user authentication");
+```
+```python
+agent = AICodeAgent(
+    workspace="my-project",
+    model="gpt-4",
+    tools=["mcp-registry"]
+)
+
+agent.generate_feature("user authentication")
+```
+</CodeGroup>
+````
+
+## Workflow Automation with Actions
+
+You automate builds, tests, and deployments using Actions. Define workflows in YAML files that run on every push or pull request.
+
+<Steps>
+  <Step title="Create workflow file" icon="file-plus">
+    Add a `.github/workflows/ci.yml` file to your repository root.
+  </Step>
+  <Step title="Define triggers" icon="play">
+    Specify events like `push` or `pull_request` that start the workflow.
+  </Step>
+  <Step title="Add jobs" icon="settings">
+    Configure jobs that run on hosted runners or self-hosted machines.
+  </Step>
+</Steps>
+
+## Security and Permissions Model
+
+The platform enforces least-privilege access. You assign roles at the workspace or project level.
+
+<Expandable title="Available permission levels" default-open="false">
+  - **Read**: View code and issues only
+  - **Write**: Create branches and submit pull requests
+  - **Admin**: Manage agents, workflows, and member access
+</Expandable>
+
+<Callout kind="alert">
+  Never commit API keys or secrets directly to your repository. Use the built-in secret protection feature instead.
+</Callout>
